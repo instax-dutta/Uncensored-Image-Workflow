@@ -1,0 +1,22 @@
+#!/bin/zsh
+# Convenience PTY SSH wrapper for an ephemeral Nosana GPU node.
+# Copy to `nossh.sh` (gitignored), chmod +x, and export the env vars below
+# (or fill them in locally inside `nossh.sh`).
+#
+# Usage:
+#   export NOSANA_SSH_HOST="nosana@<deployment-id>-0-ssh.node.k8s.prd.nos.ci"
+#   export NOSANA_SSH_KEY="/path/to/nosana_ssh_key"
+#   printf 'echo health\nexit\n' | ./nossh.sh
+
+: "${NOSANA_SSH_HOST:?Set NOSANA_SSH_HOST}"
+: "${NOSANA_SSH_KEY:?Set NOSANA_SSH_KEY}"
+PROXY_HOST="${NOSANA_PROXY_HOST:-node.k8s.prd.nos.ci}"
+PROXY_PORT="${NOSANA_PROXY_PORT:-5002}"
+
+ssh -tt -S none \
+  -o StrictHostKeyChecking=accept-new \
+  -o "ProxyCommand=socat - PROXY:${PROXY_HOST}:%h:%p,proxyport=${PROXY_PORT}" \
+  -o BatchMode=yes \
+  -o ConnectTimeout=30 \
+  "$NOSANA_SSH_HOST" \
+  -i "$NOSANA_SSH_KEY" "$@"

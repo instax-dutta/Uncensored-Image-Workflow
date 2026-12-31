@@ -1,0 +1,29 @@
+# Local secrets, SSH wrappers, and machine-specific config
+nossh.sh
+.env
+.env.*
+*.key
+*.pem
+*ssh_key*
+ui_password.txt
+.htpasswd
+urls.txt
+.opentunnel/
+
+# Logs, raw benchmark dumps, and generated artifacts
+*.log
+*.jsonl
+bench/
+outputs/
+output/
+models/
+input/
+
+# Python / OS / editors
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/
