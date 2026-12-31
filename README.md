@@ -1,16 +1,15 @@
-# Qwen-Image-2.1 Uncensored Omni — RTX 3090 ComfyUI Blueprint
+# Uncensored-Image-Workflow
 
-Reproducible reference repo for running **ChatR Labs' Qwen-Image-2.1 Uncensored
-Omni** (text-to-image and instruction-based image editing) in ComfyUI on a
-single **24 GB RTX 3090** (or adapting it to other GPUs). Tracks verified
-configs, measured per-stage throughput baselines, gotchas, nginx templates, and
-benchmark scripts so new checkpoints and optimizations can be compared apples to
-apples.
+Universal, reproducible reference repo for deploying, benchmarking, and
+improving **uncensored text-to-image and image-editing workflows** across
+multiple GPUs and models (ComfyUI-based). Tracks verified hardware/model
+profiles, per-stage throughput baselines, gotchas, templates, and benchmark
+scripts so new GPUs, checkpoints, and optimizations can be compared cleanly.
 
 > No secrets, tokens, private keys, or live node endpoints are stored in this
 > repository.
 
-## Verified Good Config (2026-12-30)
+## Verified Profile: RTX 3090 + Qwen-Image-2.1 Omni v0.2 (2026-12-30)
 
 - **Target hardware:** NVIDIA RTX 3090 24 GB (Ampere SM 8.6), 31 GiB RAM,
   Ubuntu `24.04.4 LTS`, Python `3.12.3`, driver `595.99.02`.
@@ -70,12 +69,15 @@ from RAM. On `i2i`, stock `TextEncodeQwenImage21` encodes the reference image
 ├── README.md                   # Overview and verified good config
 ├── nossh.sh.example            # Env-driven PTY SSH wrapper template
 ├── templates/
+│   ├── AGENTS.md               # Template contracts and verification
 │   └── comfy.nginx.conf        # Authenticated WebSocket reverse proxy
 ├── scripts/
+│   ├── AGENTS.md               # Tooling contracts and verification
 │   ├── bench_qwen21.py         # Per-stage WebSocket + VRAM benchmark harness
 │   ├── compare_outputs.py      # MAE/PSNR delta + side-by-side contact sheets
 │   └── vm_exec.py              # Env-driven chunked PTY SSH helper
 ├── docs/
+│   ├── AGENTS.md               # Documentation contracts and verification
 │   ├── SETUP.md                # Fresh-VM build & multi-GPU adaptation guide
 │   ├── ARCHITECTURE.md         # Host, access path, services, model inventory
 │   ├── GENERATION-FLOW.md      # Pipeline & VRAM offload choreography

@@ -76,6 +76,10 @@ Default section order:
 
 ## User Preferences
 
+- Repository identity: **`Uncensored-Image-Workflow`** — keep docs, layout, and
+  tooling universal across uncensored image models and GPU configurations (treat
+  each tested hardware/model combo as a dated baseline profile rather than
+  locking the repo to one GPU or model).
 - Keep fresh-node setup fast. Install packages in one pass, then download the
   models with `aria2c -x16 -s16` from the first attempt; do not probe Xet or
   single-stream HTTP first. Target under 30 minutes. Procedure in
@@ -85,16 +89,14 @@ When the user requests a durable behavior change, record it here or in the relev
 
 ## Child DOX Index
 
-- `docs/AGENTS.md` - documentation for the hosted ComfyUI service: reproducible setup, portability to other GPUs, architecture, gotchas and fixes, runbook, workflow usage, performance baseline
+- `docs/AGENTS.md` - universal documentation for setup, multi-GPU/model portability, architecture, generation pipeline, workflows, throughput baselines, gotchas, and runbook
+- `scripts/AGENTS.md` - reusable Python tooling for per-stage WebSocket/VRAM benchmarking, MAE/PSNR output comparison, and env-driven PTY SSH execution
+- `templates/AGENTS.md` - sanitized deployment config templates (authenticated nginx WebSocket reverse proxy)
 
 Root-owned files and folders not covered by a child doc:
 
-- `README.md` - public overview, verified good config, measured timings, quick start, and untested queue
-- `CHANGELOG.md` - dated log of verified stack upgrades, model swaps, and benchmark baselines
+- `README.md` - public overview, verified baseline summary, quick start, layout, and untested queue
+- `CHANGELOG.md` - dated log of verified stack upgrades, model swaps, GPU profiles, and benchmark baselines
 - `nossh.sh.example` - env-driven PTY SSH wrapper template (copy to gitignored `nossh.sh`)
 - `.gitignore` - excludes secrets, keys, local SSH wrapper, logs, raw JSONL dumps, models, and generated outputs
-- `templates/comfy.nginx.conf` - authenticated WebSocket reverse-proxy template (`:8189` -> `127.0.0.1:8188`)
-- `scripts/bench_qwen21.py` - per-stage WebSocket + VRAM benchmark harness (ComfyUI `/api/*` routes)
-- `scripts/compare_outputs.py` - MAE/PSNR delta calculator and side-by-side contact sheet builder
-- `scripts/vm_exec.py` - env-driven chunked PTY SSH helper for ephemeral Nosana nodes
 - `test_output.png`, `edit_test_output.png` - historical smoke verification images
